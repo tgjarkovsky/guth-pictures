@@ -1,4 +1,4 @@
-import { featuredFlags, parsePriceCzk } from "@/lib/package-price";
+import { featuredFlags, parsePriceCzk, withMinimumPhotoCounts } from "@/lib/package-price";
 import { slugify } from "@/lib/slugify";
 import type { PricingPackage } from "@/lib/types";
 import type { VoucherProduct } from "./types";
@@ -15,13 +15,14 @@ export function productsFromPortraitPackages(cs: PricingPackage[], en: PricingPa
     // Package ids can be generated per request (content.ts withIds), so match by position and
     // derive the voucher product id from the Czech name — it must stay the same between page and order.
     const enPkg = en[i] ?? pkg;
-    const details = (p: PricingPackage) => [p.duration, ...p.includes].map((s) => s.trim()).filter(Boolean);
+    const details = (p: PricingPackage, locale: string) =>
+      [p.duration, ...withMinimumPhotoCounts(p, locale).includes].map((s) => s.trim()).filter(Boolean);
     const base = `portrait-${slugify(pkg.name)}`;
     products.push({
       id: products.some((p) => p.id === base) ? `${base}-${i + 1}` : base,
       name: { cs: `Kreativní portrét — ${pkg.name.trim()}`, en: `Creative portrait — ${(enPkg.name || pkg.name).trim()}` },
       priceCzk,
-      details: { cs: details(pkg), en: details(enPkg) },
+      details: { cs: details(pkg, "cs"), en: details(enPkg, "en") },
       active: true,
       featured: featured[i],
     });

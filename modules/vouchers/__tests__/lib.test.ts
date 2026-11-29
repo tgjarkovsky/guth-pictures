@@ -151,6 +151,8 @@ describe("packages from the creative portrait", () => {
       ["portrait-deluxe", "Kreativní portrét — Deluxe", "Creative portrait — Deluxe", 4500],
     ]);
     expect(p[0].details.cs[0]).toBe("90 minut");
+    expect(p[1].details.cs).toContain("Minimálně 15 upravených fotografií"); // the count is always a minimum
+    expect(p[1].details.en).toContain("at least 15 edited photos");
     expect(p.map((x) => x.featured)).toEqual([false, true]); // Deluxe by default
   });
   it("keeps product ids stable when package ids are regenerated", () => {
