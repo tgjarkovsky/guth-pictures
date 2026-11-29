@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { ogImage } from "@/lib/config";
 import { getContent } from "@/modules/admin/lib/content";
 import { ServiceCards, type ServiceItem } from "@/modules/homepage/components/ServiceCards";
+import { withMinimumPhotoCounts } from "@/lib/package-price";
 import { ServiceLinks } from "@/modules/homepage/components/ServiceLinks";
 import { EditorialSubpage } from "@/modules/editorial/components/EditorialSubpage";
 import { VoucherBanner } from "@/modules/vouchers/components/VoucherBanner";
@@ -64,7 +65,7 @@ export default async function SluzbyPage({ params }: { params: Promise<{ locale:
               key: "portraits", category: "portréty",
               title: content.sluzby.portraits.title,
               desc: content.sluzby.portraits.desc,
-              packages: content.sluzby.portraits.packages,
+              packages: content.sluzby.portraits.packages.map((pkg) => withMinimumPhotoCounts(pkg, locale)),
               note: content.sluzby.portraits.note,
             },
             {

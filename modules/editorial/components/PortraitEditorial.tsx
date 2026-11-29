@@ -1,7 +1,7 @@
 import { ContactForm } from "@/components/ContactForm";
 import { Link } from "@/i18n/navigation";
 import type { CSSProperties } from "react";
-import { featuredFlags, formatPackagePrice } from "@/lib/package-price";
+import { featuredFlags, formatPackagePrice, withMinimumPhotoCounts } from "@/lib/package-price";
 import type { NormalizedContentData, NormalizedSiteImages } from "@/modules/admin/lib/content";
 import { EditorialImageView } from "./EditorialImage";
 import { EditorialNav } from "./EditorialNav";
@@ -12,7 +12,7 @@ export function PortraitEditorial({ locale, content, images }: Props) {
   const cs = locale !== "en";
   const copy = content.pages.portrait;
   const gallery = images.editorial.portrait.gallery;
-  const packages = content.sluzby.portraits.packages;
+  const packages = content.sluzby.portraits.packages.map((pkg) => withMinimumPhotoCounts(pkg, locale));
   const featured = featuredFlags(packages);
   return (
     <main className="editorial-portrait" data-world="portrait">
