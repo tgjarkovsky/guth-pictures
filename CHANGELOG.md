@@ -1,3 +1,4 @@
+## [2026-11-30] - Focení 101: stránka má h1 s nadpisem (vizuálně skrytý, layout beze změny), kvůli indexaci v Googlu
 ## [2026-11-30] - Adresy bez jazyka (/foceni-101, /o-mne, /sluzby, /blog…) přesměrují na /cs/… místo 404 (Search Console hlásil Nenalezeno)
 ## [2026-11-29] - Kreativní portrét: počet fotek v balíčcích se vždy píše jako minimum („minimálně 7 upravených fotografií“ / „at least 7 edited photos“) na stránce portrétů, na /sluzby i na dárkových poukazech, ať je v adminu napsaný jakkoli; odhady a rozsahy (cca 60, 5–10) zůstávají beze změny
 ## [2026-11-28] - Stories admin: safe zone v náhledu jde přepnout na Story, Reels (nahoře nadpis, dole popisek a zvuk, vpravo ikony) nebo Reels reklama (doporučení Meta: 14 % nahoře, 35 % dole, 6 % po stranách); u feedu 4:5 je vypnutá
