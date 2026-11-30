@@ -6,6 +6,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import type { VoucherCopy } from "../copy";
 import { DEDICATION_MAX, validateOrder } from "../lib/validation";
 import type { VoucherProduct } from "../lib/types";
+import { CardPreview } from "./CardPreview";
 
 export type ProductOption = { id: string; name: string; details: string[]; price: string; featured?: boolean };
 
@@ -22,6 +23,7 @@ export function VoucherOrderForm({ locale, products, copy }: Props) {
   const router = useRouter();
   const [productId, setProductId] = useState(""); // nothing preselected; checked before sending
   const [dedication, setDedication] = useState("");
+  const [recipientName, setRecipientName] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [formError, setFormError] = useState("");
@@ -115,7 +117,7 @@ export function VoucherOrderForm({ locale, products, copy }: Props) {
       <div className="ed-voucher-form__grid">
         <div>
           <label htmlFor="v-recipient">{copy.recipientName}</label>
-          <input id="v-recipient" name="recipientName" required maxLength={60} autoComplete="off" className={input} {...aria("recipientName")} />
+          <input id="v-recipient" name="recipientName" required maxLength={60} autoComplete="off" value={recipientName} onChange={(e) => setRecipientName(e.target.value)} className={input} {...aria("recipientName")} />
           <p className="ed-voucher-hint">{copy.recipientNameHint}</p>
           {err("recipientName")}
         </div>
@@ -147,6 +149,12 @@ export function VoucherOrderForm({ locale, products, copy }: Props) {
           {err("buyerEmail")}
         </div>
       </div>
+
+      <CardPreview
+        src={`/api/vouchers/preview?${new URLSearchParams({ locale, product: productId, name: recipientName, dedication })}`}
+        alt={copy.preview}
+        caption={copy.previewHint}
+      />
 
       {/* Honeypot — hidden from people, bots fill it in */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="ed-voucher-hp" />

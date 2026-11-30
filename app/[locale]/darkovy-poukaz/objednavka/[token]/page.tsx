@@ -6,9 +6,9 @@ import { OrderStatusPoller } from "@/modules/vouchers/components/OrderStatusPoll
 import { voucherConfig } from "@/modules/vouchers/lib/config";
 import { formatCzk, formatDate } from "@/modules/vouchers/lib/dates";
 import { qrDataUri } from "@/modules/vouchers/lib/render";
-import { ThemePicker } from "@/modules/vouchers/components/ThemePicker";
+import { VoucherEditor } from "@/modules/vouchers/components/VoucherEditor";
 import { THEME_CHOICES } from "@/modules/vouchers/lib/design";
-import { canChangeTheme, giftUrl, orderIdFromToken, orderTheme } from "@/modules/vouchers/lib/service";
+import { canEditCard, giftUrl, orderIdFromToken, orderTheme } from "@/modules/vouchers/lib/service";
 import { spayd } from "@/modules/vouchers/lib/spayd";
 import { getOrder } from "@/modules/vouchers/lib/store";
 
@@ -32,6 +32,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
   const issued = order.status === "paid" || order.status === "redeemed";
   const gift = issued ? await giftUrl(order) : null;
   const g = getVoucherCopy(locale).gift;
+  const f = getVoucherCopy(locale).form;
 
   return (
     <EditorialSubpage active="voucher" className="ed-voucher">
@@ -89,13 +90,17 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
         )}
         {order.status === "cancelled" && <h1>{t.cancelledTitle}</h1>}
 
-        {canChangeTheme(order) && (
-          <ThemePicker
+        {canEditCard(order) && (
+          <VoucherEditor
             token={token}
             locale={locale}
             choices={THEME_CHOICES.map((c) => ({ id: c.id, name: c.name[locale] }))}
-            initial={orderTheme(order)}
-            copy={{ title: t.designTitle, text: t.designText, saved: t.designSaved, error: t.designError }}
+            initial={{ theme: orderTheme(order), recipientName: order.recipient.name, dedication: order.dedication ?? "" }}
+            copy={{
+              title: t.editTitle, text: t.editText, sentNote: order.sentToBuyerAt ? t.editSentNote : undefined, design: t.editDesign,
+              save: t.editSave, saving: t.editSaving, saved: t.editSaved, error: t.editError, preview: t.editPreview,
+              recipientName: f.recipientName, dedication: f.dedication, errors: f.errors,
+            }}
           />
         )}
 

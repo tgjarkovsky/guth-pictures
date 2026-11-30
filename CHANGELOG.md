@@ -1,3 +1,4 @@
+## [2026-11-30] - Poukaz: kupující vidí při vyplňování objednávky živý náhled poukazu (jméno, věnování, balíček) a na stránce objednávky (odkaz z e-mailu) může jméno, věnování i fotku měnit s náhledem, dokud poukaz není uplatněný; PDF i odkaz pro obdarovaného se překreslí samy. „Pro“ nad jménem je kurzívou místo verzálek
 ## [2026-11-30] - Vstup na web bez jazyka (/, /foceni-101…) vede vždy na češtinu; dřív posílal na angličtinu lidi s anglickým prohlížečem nebo s cookie z dřívější návštěvy /en
 ## [2026-11-30] - Focení 101: stránka má h1 s nadpisem (vizuálně skrytý, layout beze změny), kvůli indexaci v Googlu
 ## [2026-11-30] - Adresy bez jazyka (/foceni-101, /o-mne, /sluzby, /blog…) přesměrují na /cs/… místo 404 (Search Console hlásil Nenalezeno)
