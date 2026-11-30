@@ -1,3 +1,4 @@
+## [2026-11-30] - Vstup na web bez jazyka (/, /foceni-101…) vede vždy na češtinu; dřív posílal na angličtinu lidi s anglickým prohlížečem nebo s cookie z dřívější návštěvy /en
 ## [2026-11-30] - Focení 101: stránka má h1 s nadpisem (vizuálně skrytý, layout beze změny), kvůli indexaci v Googlu
 ## [2026-11-30] - Adresy bez jazyka (/foceni-101, /o-mne, /sluzby, /blog…) přesměrují na /cs/… místo 404 (Search Console hlásil Nenalezeno)
 ## [2026-11-29] - Kreativní portrét: počet fotek v balíčcích se vždy píše jako minimum („minimálně 7 upravených fotografií“ / „at least 7 edited photos“) na stránce portrétů, na /sluzby i na dárkových poukazech, ať je v adminu napsaný jakkoli; odhady a rozsahy (cca 60, 5–10) zůstávají beze změny
