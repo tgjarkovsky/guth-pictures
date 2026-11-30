@@ -43,7 +43,10 @@ export default async function Foceni101Page({ params }: { params: Promise<{ loca
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <ToolShell><Foceni101App /></ToolShell>
+      <ToolShell>
+        <h1 className="ed-sr-only">{t("title")}</h1>
+        <Foceni101App />
+      </ToolShell>
     </>
   );
 }
