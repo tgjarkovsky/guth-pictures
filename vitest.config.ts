@@ -9,6 +9,8 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
     exclude: ["node_modules/**", ".next/**", ".claude/worktrees/**"],
+    // next-intl imports "next/server" without extension, which Node ESM can't resolve
+    server: { deps: { inline: ["next-intl"] } },
   },
   resolve: {
     alias: {
