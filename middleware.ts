@@ -54,5 +54,10 @@ export default async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/(cs|en)/:path*", "/admin/:path*", "/admin", "/api/admin/:path*"],
+  // Everything except static files and root-level routes outside [locale], so unprefixed
+  // paths like /foceni-101 get redirected to /cs/... instead of 404.
+  matcher: [
+    "/((?!api|_next|_vercel|cdn-cgi|gallery|apple-icon|.*\\..*).*)",
+    "/api/admin/:path*",
+  ],
 };
