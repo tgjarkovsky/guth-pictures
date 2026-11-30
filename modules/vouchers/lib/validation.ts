@@ -44,8 +44,8 @@ export function validateOrder(raw: unknown, products: VoucherProduct[]): { ok: t
   if (!EMAIL_RE.test(buyerEmail) || buyerEmail.length > 120) errors.buyerEmail = "email";
 
   const recipientName = str(b.recipientName);
-  if (!recipientName) errors.recipientName = "required";
-  else if (recipientName.length > NAME_MAX) errors.recipientName = "tooLong";
+  const nameError = checkRecipientName(recipientName);
+  if (nameError) errors.recipientName = nameError;
 
   // Keep line breaks out — the dedication is set in two lines on the voucher.
   const dedication = str(b.dedication);
@@ -64,4 +64,31 @@ export function validateOrder(raw: unknown, products: VoucherProduct[]): { ok: t
       dedication: dedication || undefined,
     },
   };
+}
+
+function checkRecipientName(name: string): string | undefined {
+  if (!name) return "required";
+  if (name.length > NAME_MAX) return "tooLong";
+}
+
+export type CardEdit = { recipientName?: string; dedication?: string };
+
+/** The buyer's later edit of the card text. Missing fields stay as they are; an empty dedication clears it. */
+export function validateCardEdit(raw: unknown): { ok: true; value: CardEdit } | { ok: false; errors: Record<string, string> } {
+  const b = (raw ?? {}) as Record<string, unknown>;
+  const errors: Record<string, string> = {};
+  const value: CardEdit = {};
+
+  if (b.recipientName !== undefined) {
+    value.recipientName = str(b.recipientName);
+    const nameError = checkRecipientName(value.recipientName);
+    if (nameError) errors.recipientName = nameError;
+  }
+  if (b.dedication !== undefined) {
+    const dedication = str(b.dedication);
+    if (dedication.length > DEDICATION_MAX) errors.dedication = "tooLong";
+    value.dedication = dedication || undefined;
+  }
+
+  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value };
 }

@@ -3,7 +3,7 @@ import { spayd, ibanToLocal } from "../lib/spayd";
 import { generateVoucherCode, normalizeVoucherCode, formatVs } from "../lib/code";
 import { addMonths, formatCzk, formatDate, pragueDate } from "../lib/dates";
 import { parseFioStatement } from "../lib/fio";
-import { validateOrder } from "../lib/validation";
+import { validateCardEdit, validateOrder } from "../lib/validation";
 import { parseSettings } from "../lib/settings-validation";
 import { defaultStoredSettings, normalizeSettings } from "../lib/settings";
 import { parsePriceCzk, productsFromPortraitPackages, voucherLineDetails } from "../lib/portrait-products";
@@ -110,6 +110,26 @@ describe("validateOrder", () => {
     expect(!long.ok && long.errors.dedication).toBe("tooLong");
     const bot = validateOrder({ ...base, website: "http://spam" }, products);
     expect(!bot.ok && bot.errors.form).toBe("spam");
+  });
+});
+
+describe("validateCardEdit", () => {
+  it("cleans the name and dedication", () => {
+    expect(validateCardEdit({ recipientName: "  Jana   Nováková ", dedication: "Krásné\nVánoce" })).toEqual({
+      ok: true,
+      value: { recipientName: "Jana Nováková", dedication: "Krásné Vánoce" },
+    });
+  });
+  it("clears the dedication with an empty string and leaves missing fields alone", () => {
+    expect(validateCardEdit({ dedication: "  " })).toEqual({ ok: true, value: { dedication: undefined } });
+    expect(validateCardEdit({})).toEqual({ ok: true, value: {} });
+  });
+  it("rejects an empty or too long name and a too long dedication", () => {
+    expect(validateCardEdit({ recipientName: " " })).toEqual({ ok: false, errors: { recipientName: "required" } });
+    expect(validateCardEdit({ recipientName: "x".repeat(61), dedication: "x".repeat(161) })).toEqual({
+      ok: false,
+      errors: { recipientName: "tooLong", dedication: "tooLong" },
+    });
   });
 });
 

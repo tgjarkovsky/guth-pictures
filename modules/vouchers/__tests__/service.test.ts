@@ -31,7 +31,7 @@ vi.mock("../lib/email", () => ({
 }));
 
 import { claimOnDemandCheck, createOrder, getOrder, findOrderByCode } from "../lib/store";
-import { canChangeTheme, orderIdFromToken, orderTheme, orderToken, runVoucherJobs } from "../lib/service";
+import { canEditCard, orderIdFromToken, orderTheme, orderToken, runVoucherJobs } from "../lib/service";
 
 const orderData = (over: Record<string, unknown> = {}) => ({
   locale: "cs" as const,
@@ -178,11 +178,12 @@ describe("voucher design choice", () => {
     expect(orderTheme({ product })).toBe("snow");
     expect(orderTheme({ product, theme: "noir" })).toBe("noir");
   });
-  it("can change only until the voucher is e-mailed", () => {
-    expect(canChangeTheme({ status: "pending" })).toBe(true);
-    expect(canChangeTheme({ status: "paid" })).toBe(true);
-    expect(canChangeTheme({ status: "paid", sentToBuyerAt: "2026-11-23T10:00:00Z" })).toBe(false);
-    expect(canChangeTheme({ status: "expired" })).toBe(false);
+  it("the card can be edited until the voucher is redeemed", () => {
+    expect(canEditCard({ status: "pending" })).toBe(true);
+    expect(canEditCard({ status: "paid" })).toBe(true);
+    expect(canEditCard({ status: "redeemed" })).toBe(false);
+    expect(canEditCard({ status: "expired" })).toBe(false);
+    expect(canEditCard({ status: "cancelled" })).toBe(false);
   });
 });
 

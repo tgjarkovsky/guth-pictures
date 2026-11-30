@@ -21,7 +21,7 @@ Nastavení pro provoz: [`docs/vouchers-setup.md`](../../docs/vouchers-setup.md).
 
 - `/[locale]/darkovy-poukaz` — prodejní stránka + formulář; `/objednavka/[token]` — QR platba a stav; `/uplatnit?kod=` — ověření kódu a rezervace.
 - `/poukaz` → přesměrování na uplatnění (krátký odkaz na poukazu).
-- `POST /api/vouchers/order`, `GET /api/vouchers/order/[token]` (+ `/pdf`), `GET /api/vouchers/sample/[locale]` (ukázkový obrázek).
+- `POST /api/vouchers/order`, `GET /api/vouchers/order/[token]` (+ `/pdf`), `GET /api/vouchers/sample/[locale]` (ukázkový obrázek), `GET /api/vouchers/preview` (živý náhled ve formuláři), `GET /api/vouchers/order/[token]/preview` (náhled vlastního poukazu s neuloženými úpravami). `POST /api/vouchers/order/[token]` ukládá jméno, věnování a vzhled, dokud poukaz není uplatněný (`canEditCard`).
 - `GET /api/cron/vouchers` (Bearer `CRON_SECRET`) — volá `.github/workflows/vouchers-cron.yml` každých 10 min.
 - Admin: `/admin/poukazy`, `/api/admin/vouchers/*`.
 

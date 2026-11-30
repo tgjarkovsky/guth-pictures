@@ -14,12 +14,13 @@ import { addMonths, daysBetween, formatDate, pragueDate } from "./dates";
 import { notifyOwner, ownerSummary, sendInvoice, sendReminder, sendVoucherToBuyer } from "./email";
 import { createVoucherInvoice, fetchVoucherInvoicePdf } from "./fakturacek";
 import { fetchIncomingPayments, type IncomingPayment } from "./fio";
-import { themeForProduct, type VoucherTheme } from "./design";
+import { isVoucherTheme, themeForProduct, type VoucherTheme } from "./design";
 import { qrDataUri, renderVoucherPdf, type VoucherCardInput } from "./render";
 import { voucherLineDetails } from "./portrait-products";
 import { getVoucherSettings } from "./settings";
 import { acquireLock, findOrderByVs, isCodeTaken, listOrders, releaseLock, saveOrder } from "./store";
-import type { VoucherOrder } from "./types";
+import type { Locale, VoucherOrder } from "./types";
+import { DEDICATION_MAX, NAME_MAX } from "./validation";
 
 // ── order links ──────────────────────────────────────────────────────────────
 const TOKEN_PREFIX = "voucher-order:";
@@ -77,6 +78,35 @@ export async function voucherCard(order: VoucherOrder): Promise<VoucherCardInput
   };
 }
 
+export type CardDraft = { locale: Locale; theme: VoucherTheme; product: { name: string; details: string[] }; recipientName: string; dedication?: string };
+
+/** The card before payment: a placeholder code and the validity it would get today. For live previews. */
+export async function draftCard(d: CardDraft, validityMonths: number): Promise<VoucherCardInput> {
+  return {
+    locale: d.locale,
+    theme: d.theme,
+    packageName: d.product.name,
+    packageDetails: voucherLineDetails(d.product.details),
+    recipientName: d.recipientName,
+    dedication: d.dedication,
+    code: "GP-XXXX-XXXX",
+    validUntil: formatDate(addMonths(pragueDate(), validityMonths), d.locale),
+    qrSrc: await qrDataUri(`${voucherConfig().siteUrl}/${d.locale}/darkovy-poukaz`),
+    bookingUrlLabel: bookingHostLabel(),
+  };
+}
+
+/** What the buyer is typing, from a preview URL: ?name=&dedication=&theme=. Clipped, never rejected. */
+export function previewEdits(params: URLSearchParams, locale: Locale): { recipientName: string; dedication?: string; theme?: VoucherTheme } {
+  const clean = (key: string, max: number) => (params.get(key) ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+  const theme = params.get("theme");
+  return {
+    recipientName: clean("name", NAME_MAX) || (locale === "cs" ? "Jméno obdarovaného" : "Recipient's name"),
+    dedication: clean("dedication", DEDICATION_MAX) || undefined,
+    theme: isVoucherTheme(theme) ? theme : undefined,
+  };
+}
+
 export async function buildVoucherPdf(order: VoucherOrder): Promise<Uint8Array> {
   return renderVoucherPdf(
     await voucherCard(order),
@@ -88,9 +118,9 @@ export function orderTheme(order: Pick<VoucherOrder, "theme" | "product">): Vouc
   return order.theme ?? themeForProduct(order.product.id);
 }
 
-/** The design can change while the order waits for payment or the voucher waits to be sent. */
-export function canChangeTheme(order: Pick<VoucherOrder, "status" | "sentToBuyerAt">): boolean {
-  return order.status === "pending" || (order.status === "paid" && !order.sentToBuyerAt);
+/** Name, dedication and design can change until the voucher is redeemed. PDF and gift card are rendered from the order, so they follow. */
+export function canEditCard(order: Pick<VoucherOrder, "status">): boolean {
+  return order.status === "pending" || order.status === "paid";
 }
 
 export function getInvoicePdf(order: VoucherOrder): Promise<Uint8Array> {

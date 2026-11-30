@@ -120,8 +120,8 @@ export function CardBack(p: CardProps) {
   return (
     <div style={f({ width: u(CARD.w), height: u(CARD.h), background: CREAM, color: INK, flexDirection: "column", padding: u(52) })}>
       <div style={f({ flex: 0.55 })} />
-      <span style={{ fontFamily: "Epilogue", fontWeight: 600, fontSize: u(10), letterSpacing: u(2.6), textTransform: "uppercase", color: MUTED }}>{t.for}</span>
-      <span style={{ fontFamily: "Playfair", fontWeight: 500, fontSize: u(long ? 36 : 46), lineHeight: 1.08, marginTop: u(8) }}>{p.recipientName}</span>
+      <span style={{ fontFamily: "Playfair", fontStyle: "italic", fontSize: u(20), lineHeight: 1.2, color: MUTED }}>{t.for}</span>
+      <span style={{ fontFamily: "Playfair", fontWeight: 500, fontSize: u(long ? 36 : 46), lineHeight: 1.08, marginTop: u(2) }}>{p.recipientName}</span>
       {p.dedication && (
         <span style={{ fontFamily: "Playfair", fontStyle: "italic", fontSize: u(p.dedication.length > 110 ? 16 : 18), lineHeight: 1.5, color: INK, marginTop: u(18) }}>
           {p.dedication}
