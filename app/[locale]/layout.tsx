@@ -133,7 +133,10 @@ export default async function LocaleLayout({
         </NextIntlClientProvider>
         <Analytics />
         <LeadSourceCapture />
-        <Script src="https://bugfinder-khaki.vercel.app/widget.js" data-project="guth-pictures" strategy="afterInteractive" />
+        {/* Bug-report widget for previews and local dev only — visitors on production never see it */}
+        {process.env.VERCEL_ENV !== "production" && (
+          <Script src="https://bugfinder-khaki.vercel.app/widget.js" data-project="guth-pictures" strategy="afterInteractive" />
+        )}
       </body>
     </html>
   );
