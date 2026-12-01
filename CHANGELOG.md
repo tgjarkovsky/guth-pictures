@@ -1,3 +1,5 @@
+## [2026-12-01] - Dárkový poukaz: výrazný červený pruh nad navbarem na homepage a /sluzby (vidět bez scrollu, na mobilu zkrácený) a obrysové tlačítko Dárkový poukaz v navbaru na všech stránkách i v mobilním menu
+## [2026-12-01] - Kontaktní formulář: hláška o odeslání je tmavý text s červenou linkou místo neonově zeleného boxu
 ## [2026-12-01] - Cookie lišta je vpravo dole (vlevo překrývala text); bugfinder (beruška) se na produkci nenačítá, zůstává jen na preview a lokálně
 ## [2026-12-01] - Cookie lišta je malá karta vlevo dole místo pruhu přes celou šířku, s kratším textem (Můžu použít cookies…? / Odmítnout / Povolit)
 ## [2026-12-01] - Cookie lišta (Přijmout vše / Jen nezbytné, změna volby odkazem Nastavení cookies v patičce) a Meta Pixel 2064439184270167, který se načte až po souhlasu: PageView na každé stránce, Lead po odeslání kontaktního formuláře, InitiateCheckout po objednání poukazu, Purchase s částkou na stránce zaplacené objednávky (jednou na objednávku); doplněné zásady ochrany osobních údajů; CSP povoluje connect.facebook.net a www.facebook.com

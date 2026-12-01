@@ -40,8 +40,9 @@ export function EditorialNav({ tone, active }: Props) {
   const secondaryLinks = [
     { key: "services" as const, href: hrefs.services, label: cs ? "Služby" : "Services" },
     { key: "blog" as const, href: hrefs.blog, label: "Blog" },
-    { key: "voucher" as const, href: hrefs.voucher, label: cs ? "Dárkový poukaz" : "Gift voucher" },
   ];
+  const voucherLabel = cs ? "Dárkový poukaz" : "Gift voucher";
+  const voucherCurrent = active === "voucher" ? "page" : undefined;
   const homeLink = { key: "home" as const, href: hrefs.home, label: cs ? "Domů" : "Home" };
   const links = [homeLink, ...(secondaryPages.has(active) ? secondaryLinks : serviceLinks)];
 
@@ -67,6 +68,7 @@ export function EditorialNav({ tone, active }: Props) {
         {links.map((link) => (
           <Link key={link.key} href={link.href} aria-current={active === link.key ? "page" : undefined}>{link.label}</Link>
         ))}
+        <Link href={hrefs.voucher} className="editorial-nav__voucher" aria-current={voucherCurrent}>{voucherLabel}</Link>
         <Link href="/#kontakt" className="editorial-nav__cta">{ctaLabel}</Link>
       </nav>
       <div className="editorial-nav__tools">
@@ -92,6 +94,7 @@ export function EditorialNav({ tone, active }: Props) {
             {links.map((link) => (
               <Link key={link.key} href={link.href} onClick={close} aria-current={active === link.key ? "page" : undefined}>{link.label}</Link>
             ))}
+            <Link href={hrefs.voucher} onClick={close} aria-current={voucherCurrent}>{voucherLabel}</Link>
             <Link href="/#kontakt" onClick={close}>{ctaLabel}</Link>
           </nav>
           <Link href={pathname} locale={cs ? "en" : "cs"} onClick={close} className="editorial-nav__mobile-locale">

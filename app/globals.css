@@ -2051,6 +2051,8 @@ body:has([data-world])::before { display: none; }
 .ed-home-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; padding: clamp(2rem, 5cqi, 4rem) clamp(1.25rem, 5cqi, 5rem); }
 .ed-home-cta p { margin: 0; font-family: var(--font-editorial-serif), serif; font-weight: 800; font-size: clamp(2rem, 4cqi, 4rem); line-height: 1; letter-spacing: -.04em; }
 .ed-home-cta .ed-book { margin: 0; }
+.editorial-nav .editorial-nav__voucher { padding: calc(.6rem - 1px) 1rem; border: 1px solid currentColor; border-radius: 2px; letter-spacing: .1em; transition: background .15s, color .15s; }
+.editorial-nav .editorial-nav__voucher:hover, .editorial-nav .editorial-nav__voucher[aria-current="page"] { background: color-mix(in srgb, currentColor 14%, transparent); text-decoration: none; }
 .editorial-nav .editorial-nav__cta { padding: .6rem 1rem; background: var(--cta-bg, var(--editorial-accent)); color: #fff; border-radius: 2px; letter-spacing: .1em; }
 .editorial-portrait .editorial-nav .editorial-nav__cta { color: var(--editorial-paper); }
 .ed-service-index { display: grid; border-top: 1px solid currentColor; }
@@ -2483,10 +2485,15 @@ html:has(.ed-review-lightbox[open]) { overflow: hidden; }
 .ed-voucher-result p { margin: .35rem 0 0; }
 
 /* Banner linking to the voucher page from home and /sluzby */
-.ed-voucher-banner { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; max-width: 74rem; margin: 0 auto; padding: 1.25rem clamp(1rem, 5cqi, 4rem); border-bottom: 1px solid var(--color-border); font-family: var(--font-editorial-sans), sans-serif; }
-.ed-voucher-banner p { margin: 0; }
-.ed-voucher-banner strong { font-weight: 600; }
-.ed-voucher-banner a { white-space: nowrap; color: inherit; font-weight: 600; text-underline-offset: .35rem; }
+.ed-voucher-banner { display: flex; gap: .5rem 1.5rem; align-items: center; justify-content: center; padding: .7rem 1.25rem; background: #c93a2b; color: #fff; text-decoration: none; font-family: var(--font-editorial-sans), sans-serif; font-size: .9rem; line-height: 1.35; }
+.ed-voucher-banner strong { font-weight: 700; }
+.ed-voucher-banner__cta { white-space: nowrap; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; padding: .35rem .7rem; border: 1px solid rgba(255, 255, 255, .7); border-radius: 2px; transition: background .15s, color .15s; }
+.ed-voucher-banner:hover .ed-voucher-banner__cta { background: #fff; color: #c93a2b; }
+.ed-voucher-banner:focus-visible { outline: 2px solid #11100e; outline-offset: -4px; }
+@media (max-width: 760px) {
+  .ed-voucher-banner { justify-content: space-between; font-size: .85rem; }
+  .ed-voucher-banner__text { display: none; }
+}
 
 @media (max-width: 900px) {
   .ed-voucher-hero { grid-template-columns: 1fr; }

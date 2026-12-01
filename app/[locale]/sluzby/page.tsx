@@ -50,13 +50,14 @@ export default async function SluzbyPage({ params }: { params: Promise<{ locale:
   };
 
   return (
+    <>
+    {vouchers.enabled && <VoucherBanner locale={locale} christmas={vouchers.christmas} />}
     <EditorialSubpage active="services" className="ed-secondary-services">
       <section className="ed-secondary-hero">
         <p>{copy.kicker}</p>
         <h1>{copy.title}</h1>
         <p>{copy.subtitle}</p>
       </section>
-      {vouchers.enabled && <VoucherBanner locale={locale} christmas={vouchers.christmas} />}
       <section className="ed-secondary-services__list" aria-label={locale === "cs" ? "Nabídka focení" : "Photography offer"}>
         <ServiceCards
           selectLabel={copy.select}
@@ -112,5 +113,6 @@ export default async function SluzbyPage({ params }: { params: Promise<{ locale:
         <ContactForm />
       </section>
     </EditorialSubpage>
+    </>
   );
 }

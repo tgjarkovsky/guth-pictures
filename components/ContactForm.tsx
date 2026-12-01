@@ -109,12 +109,7 @@ function ContactFormFields() {
       <div
         role="alert"
         aria-live="polite"
-        className="p-4"
-        style={{
-          background: "var(--color-success-bg)",
-          border: "1px solid var(--color-success-border)",
-          color: "var(--color-success-fg)",
-        }}
+        className="border-l-2 border-[var(--color-accent)] pl-5 py-2 text-lg text-[var(--color-text)]"
       >
         {t("success")}
       </div>
