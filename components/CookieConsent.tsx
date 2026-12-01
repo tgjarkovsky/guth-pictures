@@ -32,8 +32,7 @@ export function CookieConsent() {
     <div
       role="dialog"
       aria-label={t("title")}
-      // right-20 on phones keeps the card clear of the bug-report bubble in the bottom-right corner
-      className="fixed bottom-3 left-3 right-20 sm:right-auto sm:max-w-xs z-50 p-4 border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text)] shadow-lg"
+      className="fixed bottom-3 right-3 left-3 sm:left-auto sm:max-w-xs z-50 p-4 border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text)] shadow-lg"
     >
       <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
         {t("text")}{" "}
