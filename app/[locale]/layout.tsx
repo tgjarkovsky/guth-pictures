@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Footer } from "@/components/Footer";
 import { LeadSourceCapture } from "@/components/LeadSourceCapture";
+import { CookieConsent } from "@/components/CookieConsent";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import { siteUrl, ogImage } from "@/lib/config";
@@ -128,6 +129,7 @@ export default async function LocaleLayout({
             {children}
             <Footer title={content.home.title} subtitle={content.home.subtitle} email={email} />
           </div>
+          <CookieConsent />
         </NextIntlClientProvider>
         <Analytics />
         <LeadSourceCapture />

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { track } from "@vercel/analytics";
 import { contactEmail } from "@/lib/config";
 import { readLeadSource } from "@/lib/lead-source";
+import { fbTrack } from "@/lib/meta-pixel";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -91,6 +92,7 @@ function ContactFormFields() {
         medium: lead?.medium ?? null,
         campaign: lead?.campaign ?? null,
       });
+      fbTrack("Lead", { content_category: topic || "none" });
       setStatus("success");
       form.reset();
     } catch {

@@ -306,5 +306,13 @@
     "orbOn": "Orb light: on",
     "orbOff": "Orb light: off",
     "scrollHint": "scroll ↓"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "With your consent I use the Meta Pixel (Facebook, Instagram) to see which ads work. Without it the site works just the same.",
+    "more": "More in the privacy policy",
+    "necessary": "Necessary only",
+    "all": "Accept all",
+    "settings": "Cookie settings"
   }
 }
