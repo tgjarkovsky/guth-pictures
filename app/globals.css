@@ -2489,6 +2489,7 @@ html:has(.ed-review-lightbox[open]) { overflow: hidden; }
 .ed-voucher-banner strong { font-weight: 700; }
 .ed-voucher-banner__cta { white-space: nowrap; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; padding: .35rem .7rem; border: 1px solid rgba(255, 255, 255, .7); border-radius: 2px; transition: background .15s, color .15s; }
 .ed-voucher-banner:hover .ed-voucher-banner__cta { background: #fff; color: #c93a2b; }
+.editorial-home .ed-voucher-banner { margin: var(--card-gap) var(--card-gap) 0; }
 .ed-voucher-banner:focus-visible { outline: 2px solid #11100e; outline-offset: -4px; }
 @media (max-width: 760px) {
   .ed-voucher-banner { justify-content: space-between; font-size: .85rem; }

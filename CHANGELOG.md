@@ -1,3 +1,4 @@
+## [2026-12-01] - Pruh s dárkovým poukazem je zpět pod hero (homepage zarovnaná s tmavou kartou, /sluzby pod nadpisem); tlačítko v navbaru zůstává
 ## [2026-12-01] - Dárkový poukaz: výrazný červený pruh nad navbarem na homepage a /sluzby (vidět bez scrollu, na mobilu zkrácený) a obrysové tlačítko Dárkový poukaz v navbaru na všech stránkách i v mobilním menu
 ## [2026-12-01] - Kontaktní formulář: hláška o odeslání je tmavý text s červenou linkou místo neonově zeleného boxu
 ## [2026-12-01] - Cookie lišta je vpravo dole (vlevo překrývala text); bugfinder (beruška) se na produkci nenačítá, zůstává jen na preview a lokálně

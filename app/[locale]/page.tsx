@@ -29,10 +29,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const [content, images] = await Promise.all([getContent(locale), getImages()]);
   const vouchers = await getVoucherSettings();
-  return (
-    <>
-      {vouchers.enabled && <VoucherBanner locale={locale} christmas={vouchers.christmas} />}
-      <HomeEditorial locale={locale} content={content} images={images} />
-    </>
-  );
+  const promo = vouchers.enabled ? <VoucherBanner locale={locale} christmas={vouchers.christmas} /> : null;
+  return <HomeEditorial locale={locale} content={content} images={images} promo={promo} />;
 }
