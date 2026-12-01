@@ -309,10 +309,10 @@
   },
   "cookies": {
     "title": "Cookies",
-    "text": "With your consent I use the Meta Pixel (Facebook, Instagram) to see which ads work. Without it the site works just the same.",
-    "more": "More in the privacy policy",
-    "necessary": "Necessary only",
-    "all": "Accept all",
+    "text": "May I use cookies to see which of my Instagram and Facebook ads work?",
+    "more": "Details",
+    "necessary": "Decline",
+    "all": "Allow",
     "settings": "Cookie settings"
   }
 }
