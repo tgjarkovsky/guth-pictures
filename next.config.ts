@@ -5,11 +5,11 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const csp = (frameAncestors: string) => [
   "default-src 'self'",
-  "img-src 'self' res.cloudinary.com data: blob:",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://bugfinder-khaki.vercel.app",
+  "img-src 'self' res.cloudinary.com data: blob: https://www.facebook.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://bugfinder-khaki.vercel.app https://connect.facebook.net",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "connect-src 'self' api.cloudinary.com formspree.io https://bugfinder-khaki.vercel.app",
+  "connect-src 'self' api.cloudinary.com formspree.io https://bugfinder-khaki.vercel.app https://www.facebook.com https://connect.facebook.net",
   `frame-ancestors ${frameAncestors}`,
 ].join("; ");
 

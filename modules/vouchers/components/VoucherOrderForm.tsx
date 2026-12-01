@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { track } from "@vercel/analytics";
 import { Link, useRouter } from "@/i18n/navigation";
+import { fbTrack } from "@/lib/meta-pixel";
 import type { VoucherCopy } from "../copy";
 import { DEDICATION_MAX, validateOrder } from "../lib/validation";
 import type { VoucherProduct } from "../lib/types";
@@ -83,6 +84,7 @@ export function VoucherOrderForm({ locale, products, copy }: Props) {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.token) {
         track("voucher_order", { product: productId });
+        fbTrack("InitiateCheckout", { content_name: selected?.name });
         router.push(`/darkovy-poukaz/objednavka/${data.token}`);
         return;
       }

@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { CookieSettingsButton } from "@/components/CookieConsent";
 
 type Props = {
   title: string;
@@ -10,6 +11,7 @@ type Props = {
 export function Footer({ title, subtitle, email }: Props) {
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
+  const tCookies = useTranslations("cookies");
 
   return (
     <footer className="site-footer bg-[var(--color-bg)] text-[var(--color-text)] border-t border-[var(--color-border)] py-12 mt-auto">
@@ -32,6 +34,7 @@ export function Footer({ title, subtitle, email }: Props) {
             <a href="/#kontakt" className="hover:text-[var(--color-text)] transition-colors">{tNav("kontakt")}</a>
             <Link href="/vop" className="hover:text-[var(--color-text)] transition-colors">{tNav("vop")}</Link>
             <Link href="/privacy" className="hover:text-[var(--color-text)] transition-colors">{tNav("privacy")}</Link>
+            <CookieSettingsButton label={tCookies("settings")} />
             <a href={`mailto:${email}`} className="hover:text-[var(--color-text)] transition-colors">{email}</a>
             <a href="https://www.instagram.com/guth_pictures/" target="_blank" rel="noopener" className="hover:text-[var(--color-text)] transition-colors">Instagram</a>
           </nav>

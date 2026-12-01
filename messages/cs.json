@@ -306,5 +306,13 @@
     "orbOn": "Světlo kuličky: zap",
     "orbOff": "Světlo kuličky: vyp",
     "scrollHint": "scrolluj ↓"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "Se souhlasem použiju Meta Pixel (Facebook, Instagram), abych věděl, které reklamy fungují. Bez souhlasu web běží normálně, jen bez něj.",
+    "more": "Více v zásadách ochrany osobních údajů",
+    "necessary": "Jen nezbytné",
+    "all": "Přijmout vše",
+    "settings": "Nastavení cookies"
   }
 }

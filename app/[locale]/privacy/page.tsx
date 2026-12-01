@@ -48,6 +48,7 @@ function CsVersion() {
           <li><strong>Fotografie:</strong> vizuální záznamy vzniklé při fotografování, které mohou zachycovat podobu fyzické osoby.</li>
           <li><strong>Zdroj návštěvy:</strong> při prvním otevření webu si prohlížeč uloží do úložiště sezení (sessionStorage), odkud jste přišli: UTM parametry z odkazu, u kliknutí z reklamy Google nebo Facebooku označení zdroje, jinak adresu odkazujícího webu, a stránku, na které jste web otevřeli. Údaj zmizí po zavření karty a nepoužívají se k němu cookies. Pokud odešlete kontaktní formulář, připojí se k vaší zprávě.</li>
           <li><strong>Měření poptávek:</strong> po odeslání formuláře se do statistik Vercel Analytics zapíše událost „lead“ s typem služby, balíčkem, stránkou, na které jste formulář odeslali, a zdrojem návštěvy. Jméno, e-mail ani text zprávy se do statistik neposílají.</li>
+          <li><strong>Meta Pixel (jen se souhlasem):</strong> pokud v cookie liště zvolíte „Přijmout vše“, načte se měřicí kód společnosti Meta Platforms Ireland Ltd. (Facebook, Instagram). Ukládá cookies <code>_fbp</code> a <code>_fbc</code> a posílá Metě navštívené stránky, odeslání kontaktního formuláře (bez jeho obsahu), objednání poukazu a jeho zaplacení (částka a název balíčku). Slouží k měření a cílení reklam. Souhlas můžete kdykoli odvolat odkazem „Nastavení cookies“ v patičce webu.</li>
         </ul>
       </Section>
 
@@ -56,6 +57,7 @@ function CsVersion() {
           <li><strong>Plnění smlouvy (čl. 6 odst. 1 písm. b) GDPR):</strong> zpracování objednávky, komunikace, vystavení faktury či dokladu, dodání fotografií a dárkových poukazů.</li>
           <li><strong>Oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR):</strong> prezentace portfolia na webových stránkách a sociálních sítích (u standardních zakázek, pokud klient nevznese námitku); zjištění, který příspěvek, reklama nebo web přivedl poptávku.</li>
           <li><strong>Plnění právní povinnosti (čl. 6 odst. 1 písm. c) GDPR):</strong> uchovávání daňových dokladů po dobu stanovenou zákonem.</li>
+          <li><strong>Souhlas (čl. 6 odst. 1 písm. a) GDPR):</strong> Meta Pixel pro měření a cílení reklam na Facebooku a Instagramu.</li>
         </ul>
       </Section>
 
@@ -80,7 +82,7 @@ function CsVersion() {
 
       <Section title="6. Předávání do třetích zemí">
         <p>
-          Fotografie a e-maily mohou být zpracovány na platformách provozovaných mimo EHP (např. Cloudinary a Resend, USA).
+          Fotografie a e-maily mohou být zpracovány na platformách provozovaných mimo EHP (např. Cloudinary a Resend, USA). Data z Meta Pixelu může Meta předávat do USA.
           Přenos probíhá na základě standardních smluvních doložek Evropské komise.
         </p>
       </Section>
@@ -135,6 +137,7 @@ function EnVersion() {
           <li><strong>Photographs:</strong> visual recordings made during the shoot, which may depict the client&apos;s likeness.</li>
           <li><strong>Visit source:</strong> when you first open the site, your browser stores in session storage where you came from: the UTM parameters of the link, a source label for clicks from Google or Facebook ads, otherwise the address of the referring site, and the page you landed on. It disappears when you close the tab and no cookies are used for it. If you send the contact form, it is attached to your message.</li>
           <li><strong>Inquiry measurement:</strong> after the form is sent, a &quot;lead&quot; event is recorded in Vercel Analytics with the type of service, the package, the page the form was sent from and the visit source. Your name, e-mail and the text of your message are not sent to analytics.</li>
+          <li><strong>Meta Pixel (only with consent):</strong> if you choose &quot;Accept all&quot; in the cookie banner, a measurement script by Meta Platforms Ireland Ltd. (Facebook, Instagram) is loaded. It sets the <code>_fbp</code> and <code>_fbc</code> cookies and sends Meta the pages you visit, the submission of the contact form (without its content), a voucher order and its payment (amount and package name). It is used to measure and target ads. You can withdraw consent at any time via &quot;Cookie settings&quot; in the site footer.</li>
         </ul>
       </Section>
 
@@ -143,6 +146,7 @@ function EnVersion() {
           <li><strong>Performance of a contract (Art. 6(1)(b) GDPR):</strong> processing your order, invoicing, delivering photos and gift vouchers.</li>
           <li><strong>Legitimate interest (Art. 6(1)(f) GDPR):</strong> portfolio presentation on the website and social media (standard paid shoots, unless you object); finding out which post, ad or site brought an inquiry.</li>
           <li><strong>Legal obligation (Art. 6(1)(c) GDPR):</strong> retention of tax documents as required by law.</li>
+          <li><strong>Consent (Art. 6(1)(a) GDPR):</strong> the Meta Pixel for measuring and targeting ads on Facebook and Instagram.</li>
         </ul>
       </Section>
 
@@ -166,7 +170,7 @@ function EnVersion() {
 
       <Section title="6. International transfers">
         <p>
-          Photographs and e-mails may be processed on platforms outside the EEA (e.g. Cloudinary and Resend, USA).
+          Photographs and e-mails may be processed on platforms outside the EEA (e.g. Cloudinary and Resend, USA). Meta may transfer Meta Pixel data to the USA.
           Transfers are covered by EU Standard Contractual Clauses.
         </p>
       </Section>

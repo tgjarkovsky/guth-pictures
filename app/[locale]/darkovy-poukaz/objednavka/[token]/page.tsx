@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { EditorialSubpage } from "@/modules/editorial/components/EditorialSubpage";
 import { getVoucherCopy } from "@/modules/vouchers/copy";
 import { OrderStatusPoller } from "@/modules/vouchers/components/OrderStatusPoller";
+import { MetaPurchase } from "@/modules/vouchers/components/MetaPurchase";
 import { voucherConfig } from "@/modules/vouchers/lib/config";
 import { formatCzk, formatDate } from "@/modules/vouchers/lib/dates";
 import { qrDataUri } from "@/modules/vouchers/lib/render";
@@ -112,6 +113,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
           {order.code && order.validUntil && <p>{order.code} · {formatDate(order.validUntil, locale)}</p>}
         </div>
       </section>
+      {issued && <MetaPurchase vs={order.vs} value={order.paidAmount ?? order.product.priceCzk} name={order.product.name} />}
       {(order.status === "pending" || (issued && !order.sentToBuyerAt)) && (
         <OrderStatusPoller token={token} status={order.status} sent={Boolean(order.sentToBuyerAt)} />
       )}
